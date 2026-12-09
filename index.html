@@ -7,7 +7,7 @@
 <meta name="description" content="اكتب فكرة موقعك وحللها وسعّرها وادفع من بنك العائلة.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--background:#f6f8f7;--card:#fff;--text:#192b24;--muted:#6a7871;--primary:#196647;--primary-foreground:#fff;--border:#dee6e1;--tint:#eaf4ee;--gold:#e7bf63;--danger:#b83232;--shadow:0 2px 8px #192b2408;font-family:Tahoma,Arial,sans-serif;color:var(--text);background:var(--background)}*{box-sizing:border-box}body{margin:0}header{background:var(--card);border-bottom:1px solid var(--border)}.header-inner{max-width:1024px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:22px;margin:0;color:var(--primary)}.subtitle{font-size:12px;color:var(--muted);margin:6px 0 0}main{max-width:1024px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:32px 20px}section,aside{min-width:0}.panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px}h2{font-size:25px;margin:0 0 8px}h3{font-size:17px;margin:0 0 16px}p{line-height:1.8;margin:8px 0}.muted{color:var(--muted);font-size:14px}textarea,input,select{font:inherit;width:100%;border:1px solid var(--border);border-radius:6px;padding:12px;background:var(--card);color:var(--text)}textarea{min-height:170px;resize:vertical;margin-top:14px;line-height:1.8}input,select{margin-top:12px}button{font:inherit;border:0;border-radius:6px;padding:12px 18px;cursor:pointer;background:var(--primary);color:var(--primary-foreground);font-weight:bold;line-height:1.5}button:disabled{opacity:.5;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.95)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{margin-top:14px}.count{font-size:12px;color:var(--muted);direction:ltr}.badge{font-size:12px;background:var(--tint);color:var(--primary);padding:6px 12px;border-radius:20px}.offline{color:var(--danger);background:var(--background)}.full{width:100%;margin-top:14px}.result{border:2px solid var(--primary)}.tags{display:flex;gap:8px;flex-wrap:wrap}.gold{background:var(--gold);color:var(--text)}.price{text-align:left}.price strong{display:block;font-size:36px;color:var(--primary)}ul{padding-right:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;color:var(--muted);line-height:1.7}.payment{border-top:1px solid var(--border);padding-top:18px;margin-top:22px}.account{background:var(--primary);color:var(--primary-foreground)}.account h3{font-size:26px;margin-top:8px}.account .balance{font-size:30px;font-weight:bold;color:var(--gold)}.logout{background:transparent;padding:0;font-size:12px}.account-label{font-size:14px;opacity:.85}.success{background:var(--tint);color:var(--primary);padding:16px;border-radius:6px;border:1px solid #b7dec7}.transfer-status{margin-top:14px;padding:14px 16px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:14px;border:1px solid var(--border);background:var(--background)}.transfer-status.loading{border-color:var(--gold);background:#fffaf0;color:var(--text)}.transfer-status.ok{border-color:#88c8a2;background:var(--tint);color:var(--primary)}.transfer-status.err{border-color:#e29b9b;background:#fdf2f2;color:var(--danger)}.status-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:bold;flex-shrink:0}.transfer-status.loading .status-icon{border:3px solid var(--border);border-top-color:var(--primary);animation:spin .8s linear infinite}.transfer-status.ok .status-icon{background:var(--primary);color:#fff;animation:popIn .35s ease-out}.transfer-status.err .status-icon{background:var(--danger);color:#fff;animation:shake .35s ease-out}@keyframes spin{to{transform:rotate(360deg)}}@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}.orders-list{margin-top:14px;display:grid;gap:10px}.order-item{border:1px solid var(--border);border-radius:6px;padding:12px;background:var(--background);font-size:13px;line-height:1.7}.order-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:6px}.secondary-btn{background:var(--tint);color:var(--primary);padding:8px 12px;font-size:12px}.notice{position:fixed;bottom:24px;left:20px;right:20px;max-width:560px;margin:auto;padding:15px 20px;border:1px solid var(--border);background:var(--card);border-radius:8px;box-shadow:var(--shadow);z-index:5;font-size:14px;line-height:1.7}.notice.error{color:var(--danger)}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr;padding-top:20px}.panel{padding:20px}h2{font-size:22px}.price strong{font-size:30px}ul{grid-template-columns:1fr}.header-inner{align-items:flex-start}.badge{max-width:150px;text-align:center}}
+:root{--background:#f6f8f7;--card:#fff;--text:#192b24;--muted:#6a7871;--primary:#196647;--primary-foreground:#fff;--border:#dee6e1;--tint:#eaf4ee;--gold:#e7bf63;--danger:#b83232;--shadow:0 2px 8px #192b2408;font-family:Tahoma,Arial,sans-serif;color:var(--text);background:var(--background)}*{box-sizing:border-box}body{margin:0}header{background:var(--card);border-bottom:1px solid var(--border)}.header-inner{max-width:1024px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:22px;margin:0;color:var(--primary)}.subtitle{font-size:12px;color:var(--muted);margin:6px 0 0}main{max-width:1024px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:32px 20px}section,aside{min-width:0}.panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px}h2{font-size:25px;margin:0 0 8px}h3{font-size:17px;margin:0 0 16px}p{line-height:1.8;margin:8px 0}.muted{color:var(--muted);font-size:14px}textarea,input,select{font:inherit;width:100%;border:1px solid var(--border);border-radius:6px;padding:12px;background:var(--card);color:var(--text)}textarea{min-height:170px;resize:vertical;margin-top:14px;line-height:1.8}input,select{margin-top:12px}button{font:inherit;border:0;border-radius:6px;padding:12px 18px;cursor:pointer;background:var(--primary);color:var(--primary-foreground);font-weight:bold;line-height:1.5}button:disabled{opacity:.5;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.95)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{margin-top:14px}.count{font-size:12px;color:var(--muted);direction:ltr}.badge{font-size:12px;background:var(--tint);color:var(--primary);padding:6px 12px;border-radius:20px}.offline{color:var(--danger);background:var(--background)}.full{width:100%;margin-top:14px}.result{border:2px solid var(--primary)}.tags{display:flex;gap:8px;flex-wrap:wrap}.gold{background:var(--gold);color:var(--text)}.price{text-align:left}.price strong{display:block;font-size:36px;color:var(--primary)}ul{padding-right:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;color:var(--muted);line-height:1.7}.payment{border-top:1px solid var(--border);padding-top:18px;margin-top:22px}.account{background:var(--primary);color:var(--primary-foreground)}.account h3{font-size:26px;margin-top:8px}.account .balance{font-size:30px;font-weight:bold;color:var(--gold)}.logout{background:transparent;padding:0;font-size:12px}.account-label{font-size:14px;opacity:.85}.success{background:var(--tint);color:var(--primary);padding:16px;border-radius:6px;border:1px solid #b7dec7}.transfer-status{margin-top:14px;padding:14px 16px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:14px;border:1px solid var(--border);background:var(--background)}.transfer-status.loading{border-color:var(--gold);background:#fffaf0;color:var(--text)}.transfer-status.ok{border-color:#88c8a2;background:var(--tint);color:var(--primary)}.transfer-status.err{border-color:#e29b9b;background:#fdf2f2;color:var(--danger)}.status-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:bold;flex-shrink:0}.transfer-status.loading .status-icon{border:3px solid var(--border);border-top-color:var(--primary);animation:spin .8s linear infinite}.transfer-status.ok .status-icon{background:var(--primary);color:#fff;animation:popIn .35s ease-out}.transfer-status.err .status-icon{background:var(--danger);color:#fff;animation:shake .35s ease-out}@keyframes spin{to{transform:rotate(360deg)}}@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}.orders-list{margin-top:14px;display:grid;gap:10px}.order-item{border:1px solid var(--border);border-radius:6px;padding:12px;background:var(--background);font-size:13px;line-height:1.7}.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.order-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:6px}.delete-btn{background:#fdf2f2;color:var(--danger);border:1px solid #e29b9b;padding:4px 10px;font-size:12px;border-radius:5px;flex-shrink:0}.notice{position:fixed;bottom:24px;left:20px;right:20px;max-width:560px;margin:auto;padding:15px 20px;border:1px solid var(--border);background:var(--card);border-radius:8px;box-shadow:var(--shadow);z-index:5;font-size:14px;line-height:1.7}.notice.error{color:var(--danger)}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr;padding-top:20px}.panel{padding:20px}h2{font-size:22px}.price strong{font-size:30px}ul{grid-template-columns:1fr}.header-inner{align-items:flex-start}.badge{max-width:150px;text-align:center}}
 </style>
 </head>
 <body>
@@ -16,15 +16,15 @@
 <section>
 <div class="panel"><h2>وش الموقع اللي تبيه؟</h2><p class="muted">اكتب الفكرة بالتفصيل: النوع، الصفحات، الميزات، الألوان… كل ما زادت التفاصيل تغيّر السعر حسب طول النص (من 0.25 إلى 10 ر.س).</p><textarea id="idea" aria-label="فكرة الموقع" maxlength="5000" placeholder="مثال: لعبة ذاكرة للأطفال فيها 3 مستويات وصور حيوانات وعداد وقت ولوحة نتائج…"></textarea><div class="row actions"><span id="count" class="count">0 / 5000</span><button id="analyze" type="button">✦ حلّل وسعّر الفكرة</button></div></div>
 <div id="result" class="panel result" hidden><div class="row"><div class="tags"><span id="category" class="badge"></span><span id="complexity" class="badge gold"></span></div><div class="price"><span class="muted">السعر</span><strong id="price"></strong></div></div><p id="summary"></p><ul id="features"></ul><div class="payment"><div id="transfer-status" class="transfer-status" role="status" hidden><span id="status-icon" class="status-icon" aria-hidden="true"></span><span id="status-text"></span></div><div id="done" class="success" hidden><strong>✓ تم التحويل بنجاح والمبلغ اندفع لعزوز</strong><p>شكرًا لك وجزاك الله خيرًا وبارك الله فيك وفي جهدك، وكتب الله لك الخير كله. الفريق بيتواصل معك قريب.</p></div><p id="login-prompt" class="muted">سجّل الدخول ببنك العائلة من الجانب لإتمام الدفع.</p><div id="pay-area" class="row" hidden><p id="pay-message" class="muted"></p><button id="pay" type="button"></button></div></div></div>
+<div id="home-orders-panel" class="panel">
+<div class="row"><h3>الطلبات المحفوظة (<span id="orders-home-count">—</span>)</h3><span class="muted">تظهر في الشاشة الأساسية وتختفي بعد الدخول</span></div>
+<div id="orders-list" class="orders-list"></div>
+</div>
 </section>
 <aside>
 <form id="login-form" class="panel"><h3>دخول بنك العائلة</h3><label for="person" class="muted">الحساب</label><select id="person"><option value="admin">ماما</option></select><input id="pin" aria-label="الرقم السري" type="password" inputmode="numeric" placeholder="الرقم السري" autocomplete="current-password" required><button id="login" class="full" type="submit" disabled>دخول</button><p id="service-note" class="muted">جاري الاتصال ببنك العائلة…</p></form>
 <div id="account" class="panel account" hidden><div class="row"><span class="account-label">الحساب النشط</span><button id="logout" class="logout" type="button">↪ خروج</button></div><h3 id="name"></h3><div class="account-label">الميزانية</div><div id="balance" class="balance"></div></div>
-<div class="panel">
-<div class="row"><span class="muted">الطلبات المحفوظة: <strong id="orders">—</strong></span><button id="hide-orders" class="secondary-btn" type="button" hidden>إخفاء</button></div>
-<form id="orders-access-form"><input id="orders-code" aria-label="رمز مشاهدة الطلبات" type="password" inputmode="numeric" placeholder="أدخل رمز المشاهدة" autocomplete="off"><button id="view-orders" class="secondary-btn full" type="submit">مشاهدة الطلبات</button></form>
-<div id="orders-list" class="orders-list" hidden></div>
-</div>
+<div class="panel muted">الطلبات المحفوظة: <span id="orders">—</span></div>
 </aside>
 </main>
 <div id="notice" class="notice" role="status" hidden></div>
@@ -140,6 +140,15 @@ window.ideaPricerApi={
   return{role,username:role==="admin"?"admin":uname,name,token};
  })).res,
  logout:async s=>{if(s&&s.token)await tx(d=>{if(d.sessions)delete d.sessions[s.token]})},
+ deleteOrder:async orderId=>{
+  const r=await tx(d=>{
+   d.orders=Array.isArray(d.orders)?d.orders:[];
+   const next=d.orders.filter(o=>String(o.id)!==String(orderId));
+   if(next.length===d.orders.length)fail("الطلب غير موجود");
+   d.orders=next;
+  });
+  return snapshot(r.d);
+ },
  pay:async(session,amount,order)=>{
   const r=await tx(d=>{
    const s=session&&d.sessions&&d.sessions[session.token];
@@ -177,7 +186,7 @@ window.ideaPricerApi={
 const $ = id => document.getElementById(id);
 const api = window.ideaPricerApi;
 const ORDERS_CODE = '591125';
-let snap = null, session = null, analysis = null, analyzedIdea = '', stage = 'idle', analyzing = false, ordersUnlocked = false, timer;
+let snap = null, session = null, analysis = null, analyzedIdea = '', stage = 'idle', analyzing = false, codeVerified = false, deletingId = null, timer;
 let transferState = { mode: 'hidden', text: '' };
 const sar = value => new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value) + ' ر.س';
 const fmtDate = ts => ts ? new Intl.DateTimeFormat('ar-SA',{dateStyle:'short',timeStyle:'short'}).format(new Date(ts)) : '—';
@@ -192,22 +201,53 @@ function setTransferStatus(mode, text){
  icon.textContent = mode === 'loading' ? '' : mode === 'ok' ? '✓' : '✕';
  msg.textContent = text;
 }
+async function removeOrder(orderId){
+ if(deletingId || !api?.deleteOrder)return;
+ if(!codeVerified){
+  const entered = prompt('أدخل رمز المشاهدة والحذف (591125):');
+  if(entered === null)return;
+  if(entered.trim() !== ORDERS_CODE){notify('الرمز غير صحيح، تعذر الحذف',true);return;}
+  codeVerified = true;
+ }
+ deletingId = String(orderId);
+ renderOrdersList();
+ try{
+  snap = await api.deleteOrder(orderId);
+  notify('تم حذف الطلب بنجاح');
+ }catch(e){
+  notify(e instanceof Error?e.message:'تعذر حذف الطلب',true);
+ }finally{
+  deletingId = null;
+  render();
+ }
+}
 function renderOrdersList(){
- const wrap = $('orders-list'), hideBtn = $('hide-orders'), form = $('orders-access-form');
- if(!ordersUnlocked){ wrap.hidden = true; hideBtn.hidden = true; form.hidden = false; return; }
- form.hidden = true; hideBtn.hidden = false; wrap.hidden = false;
+ const panel = $('home-orders-panel'), wrap = $('orders-list'), countEl = $('orders-home-count');
+ const total = snap ? String(snap.data.orders?.length ?? 0) : '—';
+ countEl.textContent = total;
+ panel.hidden = !!session;
+ if(session)return;
  const list = Array.isArray(snap?.data.orders) ? [...snap.data.orders].reverse() : [];
  if(!list.length){ wrap.innerHTML = '<p class="muted">لا توجد طلبات محفوظة حاليًا.</p>'; return; }
  wrap.replaceChildren(...list.map(o=>{
   const item = document.createElement('div');
   item.className = 'order-item';
+  const head = document.createElement('div');
+  head.className = 'order-head';
   const title = document.createElement('div');
   title.textContent = o.idea || 'بدون وصف';
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'delete-btn';
+  delBtn.textContent = deletingId === String(o.id) ? 'جاري الحذف…' : 'حذف';
+  delBtn.disabled = !!deletingId;
+  delBtn.addEventListener('click', () => { void removeOrder(o.id); });
+  head.append(title, delBtn);
   const meta = document.createElement('div');
   meta.className = 'order-meta';
   const byLabel = o.by === 'admin' ? 'ماما' : (snap?.data.users?.[o.by]?.display_name || o.by || 'مستخدم');
   meta.textContent = (o.category || 'مشروع') + ' • ' + sar(Number(o.price || 0)) + ' • بواسطة: ' + byLabel + ' • ' + fmtDate(o.at);
-  item.append(title, meta);
+  item.append(head, meta);
   return item;
  }));
 }
@@ -215,7 +255,7 @@ function render(){
  $('login-form').hidden=!!session;$('account').hidden=!session;
  $('orders').textContent=snap ? String(snap.data.orders?.length ?? 0) : '—';
  if(session){$('name').textContent=session.name;const me=snap?.data.users[session.username];$('balance').textContent=session.role==='admin'?'∞ غير محدودة':sar(me?.balance ?? 0);}
- $('result').hidden=!analysis;if(!analysis)return;
+ $('result').hidden=!analysis;if(!analysis){renderOrdersList();return;}
  $('category').textContent=analysis.category;$('complexity').textContent='التعقيد: '+analysis.complexity;$('price').textContent=sar(analysis.price);$('summary').textContent=analysis.summary;
  $('features').replaceChildren(...analysis.features.map(feature=>{const li=document.createElement('li');li.textContent=feature;return li;}));
  $('done').hidden=stage!=='done';$('login-prompt').hidden=!!session||stage==='done';$('pay-area').hidden=!session||stage==='done';
@@ -261,19 +301,6 @@ $('pay').addEventListener('click',async()=>{
  }finally{
   $('idea').disabled=false;$('analyze').disabled=false;$('logout').disabled=false;render();
  }
-});
-$('orders-access-form').addEventListener('submit',async event=>{
- event.preventDefault();
- if($('orders-code').value.trim()!==ORDERS_CODE){notify('رمز مشاهدة الطلبات غير صحيح',true);return;}
- $('orders-code').value='';
- ordersUnlocked=true;
- await refresh();
- renderOrdersList();
- notify('تم فتح سجل الطلبات');
-});
-$('hide-orders').addEventListener('click',()=>{
- ordersUnlocked=false;
- renderOrdersList();
 });
 void refresh();if(api?.pull){setInterval(refresh,15000);window.addEventListener('online',refresh);window.addEventListener('offline',refresh);}
 </script>
