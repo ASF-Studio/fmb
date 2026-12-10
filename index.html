@@ -7,7 +7,7 @@
 <meta name="description" content="اكتب فكرة موقعك وحللها وسعّرها وادفع من بنك العائلة.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--background:#f6f8f7;--card:#fff;--text:#192b24;--muted:#6a7871;--primary:#196647;--primary-foreground:#fff;--border:#dee6e1;--tint:#eaf4ee;--gold:#e7bf63;--danger:#b83232;--shadow:0 2px 8px #192b2408;font-family:Tahoma,Arial,sans-serif;color:var(--text);background:var(--background)}*{box-sizing:border-box;touch-action:manipulation}body{margin:0;overscroll-behavior:none}header{background:var(--card);border-bottom:1px solid var(--border)}.header-inner{max-width:1024px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:22px;margin:0;color:var(--primary)}.subtitle{font-size:12px;color:var(--muted);margin:6px 0 0}main{max-width:1024px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:32px 20px}section,aside{min-width:0}.panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px}h2{font-size:25px;margin:0 0 8px}h3{font-size:17px;margin:0 0 16px}h4{font-size:15px;margin:18px 0 10px;color:var(--primary)}p{line-height:1.8;margin:8px 0}.muted{color:var(--muted);font-size:14px}textarea,input,select{font:inherit;width:100%;border:1px solid var(--border);border-radius:6px;padding:12px;background:var(--card);color:var(--text)}textarea{min-height:170px;resize:vertical;margin-top:14px;line-height:1.8}input,select{margin-top:12px}button{font:inherit;border:0;border-radius:6px;padding:12px 18px;cursor:pointer;background:var(--primary);color:var(--primary-foreground);font-weight:bold;line-height:1.5}button:disabled{opacity:.5;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.95)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{margin-top:14px}.count{font-size:12px;color:var(--muted);direction:ltr}.badge{font-size:12px;background:var(--tint);color:var(--primary);padding:6px 12px;border-radius:20px}.offline{color:var(--danger);background:var(--background)}.full{width:100%;margin-top:14px}.result{border:2px solid var(--primary)}.tags{display:flex;gap:8px;flex-wrap:wrap}.gold{background:var(--gold);color:var(--text)}.price{text-align:left}.price strong{display:block;font-size:36px;color:var(--primary)}.old-price{font-size:13px;color:var(--muted);text-decoration:line-through;display:block}ul{padding-right:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;color:var(--muted);line-height:1.7}.payment,.coupon-box{border-top:1px solid var(--border);padding-top:18px;margin-top:20px}.coupon-row{display:flex;gap:10px;align-items:stretch}.coupon-row input{margin-top:0;flex:1;min-width:0}.coupon-row button{white-space:nowrap;padding:10px 16px}.coupon-applied{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--tint);color:var(--primary);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}.link-danger{background:transparent;color:var(--danger);padding:2px 6px;font-size:12px;text-decoration:underline}.account{background:var(--primary);color:var(--primary-foreground)}.account h3{font-size:26px;margin-top:8px}.account .balance{font-size:30px;font-weight:bold;color:var(--gold)}.logout{background:transparent;padding:0;font-size:12px}.account-label{font-size:14px;opacity:.85}.transfer-status{margin-top:14px;padding:14px 16px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:14px;border:1px solid var(--border);background:var(--background)}.transfer-status.loading{border-color:var(--gold);background:#fffaf0;color:var(--text)}.transfer-status.ok{border-color:#88c8a2;background:var(--tint);color:var(--primary)}.transfer-status.err{border-color:#e29b9b;background:#fdf2f2;color:var(--danger)}.status-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:bold;flex-shrink:0}.transfer-status.loading .status-icon{border:3px solid var(--border);border-top-color:var(--primary);animation:spin .8s linear infinite}.transfer-status.ok .status-icon{background:var(--primary);color:#fff;animation:popIn .35s ease-out}.transfer-status.err .status-icon{background:var(--danger);color:#fff;animation:shake .35s ease-out}@keyframes spin{to{transform:rotate(360deg)}}@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}.coupons-list,.orders-list{margin-top:12px;display:grid;gap:10px}.order-item,.coupon-item{border:1px solid var(--border);border-radius:6px;padding:12px;background:var(--background);font-size:13px;line-height:1.7}.order-head,.coupon-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.order-meta,.coupon-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:6px}.btn-group{display:flex;gap:6px;flex-shrink:0}.delete-btn{background:#fdf2f2;color:var(--danger);border:1px solid #e29b9b;padding:4px 10px;font-size:12px;border-radius:5px;flex-shrink:0}.toggle-btn{background:var(--tint);color:var(--primary);border:1px solid #b7dec7;padding:4px 10px;font-size:12px;border-radius:5px;flex-shrink:0}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-grid input,.admin-grid select{margin-top:0}.receipt-screen{background:var(--card);border:2px solid var(--primary);border-radius:10px;padding:28px;box-shadow:var(--shadow);margin-bottom:20px}.receipt-hero{background:var(--tint);border:1px solid #88c8a2;color:var(--primary);padding:18px;border-radius:8px;margin-bottom:18px}.receipt-hero h2{font-size:24px;color:var(--primary);margin:0 0 6px}.receipt-rows{display:grid;gap:10px;background:var(--background);border:1px solid var(--border);border-radius:8px;padding:16px;margin:16px 0}.receipt-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}.receipt-row:last-child{padding-bottom:0;border-bottom:0}.notice{position:fixed;bottom:24px;left:20px;right:20px;max-width:560px;margin:auto;padding:15px 20px;border:1px solid var(--border);background:var(--card);border-radius:8px;box-shadow:var(--shadow);z-index:5;font-size:14px;line-height:1.7}.notice.error{color:var(--danger)}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr;padding-top:20px}.panel,.receipt-screen{padding:20px}h2,.receipt-hero h2{font-size:21px}.price strong{font-size:30px}ul,.admin-grid{grid-template-columns:1fr}.header-inner{align-items:flex-start}.badge{max-width:150px;text-align:center}}
+:root{--background:#f6f8f7;--card:#fff;--text:#192b24;--muted:#6a7871;--primary:#196647;--primary-foreground:#fff;--border:#dee6e1;--tint:#eaf4ee;--gold:#e7bf63;--danger:#b83232;--shadow:0 2px 8px #192b2408;font-family:Tahoma,Arial,sans-serif;color:var(--text);background:var(--background)}*{box-sizing:border-box;touch-action:manipulation}body{margin:0;overscroll-behavior:none}header{background:var(--card);border-bottom:1px solid var(--border)}.header-inner{max-width:1024px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:22px;margin:0;color:var(--primary)}.subtitle{font-size:12px;color:var(--muted);margin:6px 0 0}main{max-width:1024px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:32px 20px}section,aside{min-width:0}.panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px}h2{font-size:25px;margin:0 0 8px}h3{font-size:17px;margin:0 0 16px}p{line-height:1.8;margin:8px 0}.muted{color:var(--muted);font-size:14px}textarea,input,select{font:inherit;width:100%;border:1px solid var(--border);border-radius:6px;padding:12px;background:var(--card);color:var(--text)}textarea{min-height:170px;resize:vertical;margin-top:14px;line-height:1.8}input,select{margin-top:12px}button{font:inherit;border:0;border-radius:6px;padding:12px 18px;cursor:pointer;background:var(--primary);color:var(--primary-foreground);font-weight:bold;line-height:1.5}button:disabled{opacity:.5;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.95)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{margin-top:14px}.count{font-size:12px;color:var(--muted);direction:ltr}.badge{font-size:12px;background:var(--tint);color:var(--primary);padding:6px 12px;border-radius:20px}.offline{color:var(--danger);background:var(--background)}.full{width:100%;margin-top:14px}.result{border:2px solid var(--primary)}.tags{display:flex;gap:8px;flex-wrap:wrap}.gold{background:var(--gold);color:var(--text)}.price{text-align:left}.price strong{display:block;font-size:36px;color:var(--primary)}.old-price{font-size:13px;color:var(--muted);text-decoration:line-through;display:block}ul{padding-right:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;color:var(--muted);line-height:1.7}.payment,.coupon-box{border-top:1px solid var(--border);padding-top:18px;margin-top:20px}.coupon-row{display:flex;gap:10px;align-items:stretch}.coupon-row input{margin-top:0;flex:1;min-width:0}.coupon-row button{white-space:nowrap;padding:10px 16px}.coupon-applied{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--tint);color:var(--primary);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}.link-danger{background:transparent;color:var(--danger);padding:2px 6px;font-size:12px;text-decoration:underline}.account{background:var(--primary);color:var(--primary-foreground)}.account h3{font-size:26px;margin-top:8px}.account .balance{font-size:30px;font-weight:bold;color:var(--gold)}.logout{background:transparent;padding:0;font-size:12px}.account-label{font-size:14px;opacity:.85}.transfer-status{margin-top:14px;padding:14px 16px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:14px;border:1px solid var(--border);background:var(--background)}.transfer-status.loading{border-color:var(--gold);background:#fffaf0;color:var(--text)}.transfer-status.ok{border-color:#88c8a2;background:var(--tint);color:var(--primary)}.transfer-status.err{border-color:#e29b9b;background:#fdf2f2;color:var(--danger)}.status-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:bold;flex-shrink:0}.transfer-status.loading .status-icon{border:3px solid var(--border);border-top-color:var(--primary);animation:spin .8s linear infinite}.transfer-status.ok .status-icon{background:var(--primary);color:#fff;animation:popIn .35s ease-out}.transfer-status.err .status-icon{background:var(--danger);color:#fff;animation:shake .35s ease-out}@keyframes spin{to{transform:rotate(360deg)}}@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}.receipt-screen{background:var(--card);border:2px solid var(--primary);border-radius:10px;padding:28px;box-shadow:var(--shadow);margin-bottom:20px}.receipt-hero{background:var(--tint);border:1px solid #88c8a2;color:var(--primary);padding:18px;border-radius:8px;margin-bottom:18px}.receipt-hero h2{font-size:24px;color:var(--primary);margin:0 0 6px}.receipt-rows{display:grid;gap:10px;background:var(--background);border:1px solid var(--border);border-radius:8px;padding:16px;margin:16px 0}.receipt-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}.receipt-row:last-child{padding-bottom:0;border-bottom:0}.notice{position:fixed;bottom:24px;left:20px;right:20px;max-width:560px;margin:auto;padding:15px 20px;border:1px solid var(--border);background:var(--card);border-radius:8px;box-shadow:var(--shadow);z-index:5;font-size:14px;line-height:1.7}.notice.error{color:var(--danger)}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr;padding-top:20px}.panel,.receipt-screen{padding:20px}h2,.receipt-hero h2{font-size:21px}.price strong{font-size:30px}ul{grid-template-columns:1fr}.header-inner{align-items:flex-start}.badge{max-width:150px;text-align:center}}
 </style>
 </head>
 <body>
@@ -32,28 +32,6 @@
  </div>
  <div class="payment"><div id="transfer-status" class="transfer-status" role="status" hidden><span id="status-icon" class="status-icon" aria-hidden="true"></span><span id="status-text"></span></div><p id="login-prompt" class="muted">سجّل الدخول ببنك العائلة من الجانب لإتمام الدفع.</p><div id="pay-area" class="row" hidden><p id="pay-message" class="muted"></p><button id="pay" type="button"></button></div></div>
 </div>
-
-<div id="admin-panel" class="panel" hidden>
- <h3>لوحة الإدارة</h3>
- <p class="muted">إدارة كوبونات الخصم ومراجعة وحذف الطلبات المحفوظة.</p>
- <h4>إضافة كوبون خصم جديد</h4>
- <form id="coupon-form">
-  <div class="admin-grid">
-   <input id="coupon-code" type="text" placeholder="رمز الكوبون" required>
-   <select id="coupon-type" aria-label="نوع الخصم">
-    <option value="percent">نسبة مئوية (%)</option>
-    <option value="fixed">مبلغ ثابت (ر.س)</option>
-   </select>
-   <input id="coupon-value" type="number" step="0.01" min="0.01" placeholder="قيمة الخصم" required>
-   <input id="coupon-max-uses" type="number" step="1" min="1" placeholder="أقصى عدد استخدام (اختياري)">
-  </div>
-  <button id="add-coupon" class="full" type="submit">+ حفظ الكوبون</button>
- </form>
- <h4>الكوبونات الحالية (<span id="admin-coupons-count">0</span>)</h4>
- <div id="admin-coupons-list" class="coupons-list"></div>
- <h4>جميع الطلبات (<span id="admin-orders-count">0</span>)</h4>
- <div id="admin-orders-list" class="orders-list"></div>
-</div>
 </section>
 
 <!-- الصفحة الكاملة النهائية بعد إتمام الدفع -->
@@ -76,7 +54,7 @@
 </section>
 
 <aside>
-<form id="login-form" class="panel"><h3>دخول بنك العائلة</h3><p class="muted" style="margin-top:0">تسجيل الدخول يُحفظ تلقائيًا مرة واحدة على هذا الجهاز.</p><label for="person" class="muted">الحساب</label><select id="person"><option value="admin">ماما</option></select><input id="pin" aria-label="الرقم السري" type="password" inputmode="numeric" placeholder="الرقم السري" autocomplete="current-password" required><button id="login" class="full" type="submit" disabled>دخول</button><p id="service-note" class="muted">جاري الاتصال ببنك العائلة…</p></form>
+<form id="login-form" class="panel"><h3>دخول بنك العائلة</h3><p class="muted" style="margin-top:0">تسجيل الدخول يُحفظ تلقائيًا مرة واحدة على هذا الجهاز.</p><label for="person" class="muted">الحساب</label><select id="person"><option value="mama">ماما</option></select><input id="pin" aria-label="الرقم السري" type="password" inputmode="numeric" placeholder="الرقم السري" autocomplete="current-password" required><button id="login" class="full" type="submit" disabled>دخول</button><p id="service-note" class="muted">جاري الاتصال ببنك العائلة…</p></form>
 <div id="account" class="panel account" hidden><div class="row"><span class="account-label">الحساب النشط</span><button id="logout" class="logout" type="button">↪ خروج</button></div><h3 id="name"></h3><div class="account-label">الميزانية</div><div id="balance" class="balance"></div></div>
 </aside>
 </main>
@@ -97,12 +75,18 @@ const BUILTIN_COUPONS=[
  {code:"2027",type:"percent",value:50,active:true,uses:0,maxUses:1,singleUse:true},
  {code:"ASF",type:"percent",value:75,active:true,uses:0,maxUses:1,singleUse:true}
 ];
-const defaults=()=>({users:{azooz:{username:"azooz",display_name:"عزوز",balance:0,points:0,is_blocked:false,pin:"1111"},sahab:{username:"sahab",display_name:"سحاب",balance:0,points:0,is_blocked:false,pin:"1111"}},mama:{pin:"1111"},sessions:{},done:[],orders:[],coupons:BUILTIN_COUPONS.map(c=>({...c})),usedCoupons:[],v:2});
+const defaults=()=>({users:{mama:{username:"mama",display_name:"ماما",balance:0,points:0,is_blocked:false,pin:"1111"},azooz:{username:"azooz",display_name:"عزوز",balance:0,points:0,is_blocked:false,pin:"1111"},sahab:{username:"sahab",display_name:"سحاب",balance:0,points:0,is_blocked:false,pin:"1111"}},mama:{pin:"1111"},sessions:{},done:[],orders:[],coupons:BUILTIN_COUPONS.map(c=>({...c})),usedCoupons:[],v:2});
 
 function ensureData(d){
  const base=d&&typeof d==="object"?d:defaults();
  base.users=base.users&&typeof base.users==="object"?base.users:defaults().users;
- base.mama=base.mama&&typeof base.mama==="object"?base.mama:{pin:"1111"};
+ if(!base.users.mama){
+  base.users.mama={username:"mama",display_name:"ماما",balance:0,points:0,is_blocked:false,pin:(base.mama&&base.mama.pin)||"1111"};
+ }
+ if(!base.users.azooz){
+  base.users.azooz={username:"azooz",display_name:"عزوز",balance:0,points:0,is_blocked:false,pin:"1111"};
+ }
+ base.mama=base.mama&&typeof base.mama==="object"?base.mama:{pin:base.users.mama.pin||"1111"};
  base.sessions=base.sessions&&typeof base.sessions==="object"?base.sessions:{};
  base.done=Array.isArray(base.done)?base.done:[];
  base.orders=Array.isArray(base.orders)?base.orders:[];
@@ -128,10 +112,9 @@ async function save(d){
  if(!sb){store.set(DB_KEY,JSON.stringify(clean));return true}
  let r;try{r=await sb.from("bank").update({data:clean,version:ver+1}).eq("id",1).eq("version",ver).select("version")}catch(e){fail("انقطع الاتصال أثناء الحفظ، لم تتم العملية")}
  if(r.error)fail("تعذر حفظ العملية على الخادم");
- if(!r.data||!r.data.length)return false; /* تعارض: أحدهم سبقك */
+ if(!r.data||!r.data.length)return false;
  ver=r.data[0].version;return true;
 }
-/* معاملة ذرّية: اقرأ ← عدّل ← احفظ بنسخة، وأعد المحاولة عند التعارض (نفس قفل تطبيق البنك) */
 function tx(fn){
  const go=async()=>{
   for(let i=0;i<5;i++){
@@ -237,16 +220,15 @@ function analyze(idea){
   summary:"مشروع من نوع «"+cat[0]+"» بطول "+len+" حرف "+(extra>0?"يشمل "+extra+" ميزة مكتشفة من وصفك.":"بدون ميزات إضافية محددة.")+" السعر محسوب حسب طول النص."};
 }
 
-/* ===== الواجهة التي تستخدمها الصفحة ===== */
+/* ===== الواجهة التي تستخدمها الصفحة (الطلب والدفع فقط) ===== */
 window.ideaPricerApi={
  analyze:async({idea})=>({ok:true,analysis:analyze(idea)}),
  pull:async()=>snapshot(await load()),
  resumeSession:async saved=>{
-  if(!saved||!saved.token)return null;
+  if(!saved||!saved.token||!saved.username)return null;
   const d=await load();
   const s=d.sessions&&d.sessions[saved.token];
-  if(!s||s.role!==saved.role)return null;
-  if(s.role==="admin")return{role:"admin",username:"admin",name:"ماما",token:saved.token};
+  if(!s||s.username!==saved.username)return null;
   const u=d.users&&d.users[s.username];
   if(!u||u.is_blocked)return null;
   return{role:"user",username:u.username,name:u.display_name,token:saved.token};
@@ -256,67 +238,22 @@ window.ideaPricerApi={
   const cp=findValidCoupon(d,code);
   return{code:cp.code,type:cp.type==="fixed"?"fixed":"percent",value:Number(cp.value)||0};
  },
- createCoupon:async(session,payload)=>{
-  const r=await tx(d=>{
-   const s=session&&d.sessions&&d.sessions[session.token];
-   if(!s||s.role!=="admin")fail("هذه العملية متاحة لحساب الإدارة فقط");
-   const code=String(payload.code||"").trim().toUpperCase();
-   if(!code)fail("رمز الكوبون مطلوب");
-   const type=payload.type==="fixed"?"fixed":"percent";
-   const value=Number(payload.value);
-   if(!Number.isFinite(value)||value<=0)fail("قيمة الخصم يجب أن تكون أكبر من صفر");
-   if(type==="percent"&&value>100)fail("نسبة الخصم لا تتجاوز 100%");
-   const maxUses=payload.maxUses?Math.max(1,Math.floor(Number(payload.maxUses))):null;
-   d.coupons=d.coupons.filter(c=>String(c.code).toUpperCase()!==code);
-   d.coupons.push({code,type,value:r3(value),active:true,uses:0,maxUses});
-  });
-  return snapshot(r.d);
- },
- toggleCoupon:async(session,code)=>{
-  const r=await tx(d=>{
-   const s=session&&d.sessions&&d.sessions[session.token];
-   if(!s||s.role!=="admin")fail("هذه العملية متاحة لحساب الإدارة فقط");
-   const target=String(code).toUpperCase();
-   const cp=d.coupons.find(c=>String(c.code).toUpperCase()===target);
-   if(!cp)fail("الكوبون غير موجود");
-   cp.active=cp.active===false?true:false;
-  });
-  return snapshot(r.d);
- },
- deleteCoupon:async(session,code)=>{
-  const r=await tx(d=>{
-   const s=session&&d.sessions&&d.sessions[session.token];
-   if(!s||s.role!=="admin")fail("هذه العملية متاحة لحساب الإدارة فقط");
-   const target=String(code).toUpperCase();
-   const beforeLen=d.coupons.length;
-   d.coupons=d.coupons.filter(c=>String(c.code).toUpperCase()!==target);
-   if(d.coupons.length===beforeLen)fail("الكوبون غير موجود");
-  });
-  return snapshot(r.d);
- },
  login:async(_,username,pin)=>(await tx(d=>{
-  let role,name,uname="";
-  if(username==="admin"){if(String(pin)!==String((d.mama||{}).pin))fail("الرقم السري غير صحيح");role="admin";name="ماما"}
-  else{const u=d.users[username];if(!u||String(pin)!==String(u.pin))fail("الرقم السري غير صحيح");if(u.is_blocked)fail("الحساب موقوف");role="user";uname=u.username;name=u.display_name}
-  const token=crypto.randomUUID();d.sessions=d.sessions||{};d.sessions[token]={role,username:uname};
-  return{role,username:role==="admin"?"admin":uname,name,token};
+  const u=d.users[username];
+  const expectedPin=(username==="mama")?String(u?.pin||(d.mama&&d.mama.pin)||""):String(u?.pin||"");
+  if(!u||String(pin)!==expectedPin)fail("الرقم السري غير صحيح");
+  if(u.is_blocked)fail("الحساب موقوف");
+  const token=crypto.randomUUID();
+  d.sessions=d.sessions||{};
+  d.sessions[token]={role:"user",username:u.username};
+  return{role:"user",username:u.username,name:u.display_name,token};
  })).res,
  logout:async s=>{if(s&&s.token)await tx(d=>{if(d.sessions)delete d.sessions[s.token]})},
- deleteOrder:async orderId=>{
-  const targetId=String(orderId);
-  const r=await tx(d=>{
-   d.orders=Array.isArray(d.orders)?d.orders:[];
-   const next=d.orders.filter((o,idx)=>String(o.id ?? ('idx_'+idx))!==targetId);
-   if(next.length===d.orders.length)fail("الطلب غير موجود");
-   d.orders=next;
-  });
-  return snapshot(r.d);
- },
  pay:async(session,amount,order)=>{
   let receiptInfo=null;
   const r=await tx(d=>{
    const s=session&&d.sessions&&d.sessions[session.token];
-   if(!s||s.role!==session.role)fail("انتهت الجلسة، سجّل الدخول من جديد");
+   if(!s||!s.username)fail("انتهت الجلسة، سجّل الدخول من جديد");
    const idea=String((order&&order.idea)||"");
    if(idea.trim().length<10)fail("الفكرة غير صالحة");
    const a=analyze(idea);
@@ -339,26 +276,25 @@ window.ideaPricerApi={
    d.done=d.done||[];
    if(!order.id||d.done.includes(order.id))fail("تم تنفيذ هذا الطلب مسبقًا");
    d.done.push(order.id);if(d.done.length>200)d.done.shift();
-   let payer=null;
+
+   const payer=d.users[s.username];
+   if(!payer||payer.is_blocked)fail("الحساب موقوف أو غير موجود");
    let deductedAmount=0;
-   let remainingBalanceText="∞ غير محدودة";
-   if(s.role==="user"){
-    payer=d.users[s.username];
-    if(!payer||payer.is_blocked)fail("الحساب موقوف أو غير موجود");
-    if(payer.username!=="azooz"){
-     if(payer.balance+1e-9<finalPrice)fail("رصيدك غير كافٍ");
-     payer.balance=r3(payer.balance-finalPrice);
-     deductedAmount=finalPrice;
-    }
-    remainingBalanceText=new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(payer.balance)+' ر.س';
+   if(payer.username!=="azooz"){
+    if(payer.balance+1e-9<finalPrice)fail("رصيدك غير كافٍ");
+    payer.balance=r3(payer.balance-finalPrice);
+    deductedAmount=finalPrice;
    }
    const owner=d.users.azooz;
-   if(owner&&!(payer&&payer.username==="azooz"))owner.balance=r3(owner.balance+finalPrice);
+   if(owner&&payer.username!=="azooz")owner.balance=r3(owner.balance+finalPrice);
+
+   const remainingBalanceText=new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(payer.balance)+' ر.س';
    d.orders=d.orders||[];
-   d.orders.push({id:order.id,idea:idea.slice(0,1000),category:a.category,price:finalPrice,coupon:appliedCode,by:s.role==="admin"?"admin":s.username,at:Date.now()});
+   d.orders.push({id:order.id,idea:idea.slice(0,1000),category:a.category,price:finalPrice,coupon:appliedCode,by:payer.username,status:"pending",at:Date.now()});
    if(d.orders.length>200)d.orders.shift();
+
    receiptInfo={
-    payerName:s.role==="admin"?"ماما":(payer?payer.display_name:session.name),
+    payerName:payer.display_name,
     deductedAmount,
     remainingBalanceText,
     couponCode:appliedCode,
@@ -380,9 +316,8 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=',
 const $ = id => document.getElementById(id);
 const api = window.ideaPricerApi;
 const SAVED_SESSION_KEY = 'idea_pricer_saved_session_v1';
-let snap = null, session = null, analysis = null, appliedCoupon = null, lastReceipt = null, analyzedIdea = '', stage = 'idle', analyzing = false, deletingId = null, busyCoupon = false, timer;
+let snap = null, session = null, analysis = null, appliedCoupon = null, lastReceipt = null, analyzedIdea = '', stage = 'idle', analyzing = false, timer;
 const sar = value => new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value) + ' ر.س';
-const fmtDate = ts => ts ? new Intl.DateTimeFormat('ar-SA',{dateStyle:'short',timeStyle:'short'}).format(new Date(ts)) : '—';
 function saveLocalSession(s){try{if(s)localStorage.setItem(SAVED_SESSION_KEY,JSON.stringify({role:s.role,username:s.username,token:s.token}));else localStorage.removeItem(SAVED_SESSION_KEY);}catch{}}
 function readLocalSession(){try{const raw=localStorage.getItem(SAVED_SESSION_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
 function notify(message, error = false){$('notice').textContent=message;$('notice').classList.toggle('error',error);$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>{$('notice').hidden=true;},6000);}
@@ -405,106 +340,6 @@ function getPricing(){
  const finalPrice = Math.round(Math.max(0,basePrice-discount)*1000)/1000;
  return{basePrice,finalPrice,discount};
 }
-async function removeOrder(orderId){
- if(deletingId || !api?.deleteOrder || session?.role!=='admin')return;
- deletingId = String(orderId);
- renderAdminPanel();
- try{
-  snap = await api.deleteOrder(orderId);
-  notify('تم حذف الطلب بنجاح');
- }catch(e){
-  notify(e instanceof Error?e.message:'تعذر حذف الطلب',true);
- }finally{
-  deletingId = null;
-  render();
- }
-}
-function buildOrderCard(o){
- const item = document.createElement('div');
- item.className = 'order-item';
- const head = document.createElement('div');
- head.className = 'order-head';
- const title = document.createElement('div');
- title.textContent = o.idea || 'بدون وصف';
- const delBtn = document.createElement('button');
- delBtn.type = 'button';
- delBtn.className = 'delete-btn';
- delBtn.textContent = deletingId === String(o.id) ? 'جاري الحذف…' : 'حذف';
- delBtn.disabled = !!deletingId;
- delBtn.addEventListener('click', () => { void removeOrder(o.id); });
- head.append(title, delBtn);
- const meta = document.createElement('div');
- meta.className = 'order-meta';
- const byLabel = o.by === 'admin' ? 'ماما' : (snap?.data.users?.[o.by]?.display_name || o.by || 'مستخدم');
- const cpText = o.coupon ? (' • كوبون: ' + o.coupon) : '';
- meta.textContent = (o.category || 'مشروع') + ' • ' + sar(Number(o.price || 0)) + cpText + ' • بواسطة: ' + byLabel + ' • ' + fmtDate(o.at);
- item.append(head, meta);
- return item;
-}
-function renderAdminPanel(){
- const panel = $('admin-panel');
- const isAdmin = session?.role === 'admin' && stage !== 'done';
- panel.hidden = !isAdmin;
- if(!isAdmin)return;
-
- const coupons = Array.isArray(snap?.data.coupons) ? snap.data.coupons : [];
- $('admin-coupons-count').textContent = String(coupons.length);
- if(!coupons.length){
-  $('admin-coupons-list').innerHTML = '<p class="muted">لا توجد كوبونات مضافة حاليًا.</p>';
- }else{
-  $('admin-coupons-list').replaceChildren(...coupons.map(cp=>{
-   const row = document.createElement('div');
-   row.className = 'coupon-item';
-   const head = document.createElement('div');
-   head.className = 'coupon-head';
-   const codeEl = document.createElement('strong');
-   codeEl.textContent = cp.code + (cp.active===false ? ' (موقوف/مستخدم)' : ' (نشط)');
-   const btns = document.createElement('div');
-   btns.className = 'btn-group';
-   const toggleBtn = document.createElement('button');
-   toggleBtn.type = 'button';
-   toggleBtn.className = 'toggle-btn';
-   toggleBtn.disabled = busyCoupon;
-   toggleBtn.textContent = cp.active===false ? 'تفعيل' : 'إيقاف';
-   toggleBtn.addEventListener('click', async ()=>{
-    if(busyCoupon||!api?.toggleCoupon)return;
-    busyCoupon=true;renderAdminPanel();
-    try{snap=await api.toggleCoupon(session,cp.code);notify('تم تحديث حالة الكوبون');}
-    catch(e){notify(e instanceof Error?e.message:'تعذر تحديث الكوبون',true);}
-    finally{busyCoupon=false;renderAdminPanel();}
-   });
-   const delBtn = document.createElement('button');
-   delBtn.type = 'button';
-   delBtn.className = 'delete-btn';
-   delBtn.disabled = busyCoupon;
-   delBtn.textContent = 'حذف';
-   delBtn.addEventListener('click', async ()=>{
-    if(busyCoupon||!api?.deleteCoupon)return;
-    busyCoupon=true;renderAdminPanel();
-    try{snap=await api.deleteCoupon(session,cp.code);if(appliedCoupon?.code===cp.code)appliedCoupon=null;notify('تم حذف الكوبون');render();}
-    catch(e){notify(e instanceof Error?e.message:'تعذر حذف الكوبون',true);}
-    finally{busyCoupon=false;renderAdminPanel();}
-   });
-   btns.append(toggleBtn, delBtn);
-   head.append(codeEl, btns);
-   const meta = document.createElement('div');
-   meta.className = 'coupon-meta';
-   const discText = cp.type==='fixed' ? ('خصم ' + sar(cp.value)) : ('خصم ' + cp.value + '%');
-   const usesText = cp.maxUses ? ('الاستخدام: ' + (cp.uses||0) + ' / ' + cp.maxUses) : ('الاستخدام: ' + (cp.uses||0));
-   meta.textContent = discText + ' • ' + usesText;
-   row.append(head, meta);
-   return row;
-  }));
- }
-
- const orders = Array.isArray(snap?.data.orders) ? [...snap.data.orders].reverse() : [];
- $('admin-orders-count').textContent = String(orders.length);
- if(!orders.length){
-  $('admin-orders-list').innerHTML = '<p class="muted">لا توجد طلبات محفوظة حاليًا.</p>';
- }else{
-  $('admin-orders-list').replaceChildren(...orders.map(buildOrderCard));
- }
-}
 function renderReceipt(){
  const showReceipt = stage === 'done' && !!lastReceipt;
  $('workspace-col').hidden = showReceipt;
@@ -519,9 +354,9 @@ function renderReceipt(){
 }
 function render(){
  $('login-form').hidden=!!session;$('account').hidden=!session;
- if(session){$('name').textContent=session.name;const me=snap?.data.users[session.username];$('balance').textContent=session.role==='admin'?'∞ غير محدودة':sar(me?.balance ?? 0);}
+ if(session){$('name').textContent=session.name;const me=snap?.data.users[session.username];$('balance').textContent=sar(me?.balance ?? 0);}
  $('result').hidden=!analysis || stage==='done';
- if(!analysis || stage==='done'){renderAdminPanel();renderReceipt();return;}
+ if(!analysis || stage==='done'){renderReceipt();return;}
  const pricing = getPricing();
  $('category').textContent=analysis.category;
  $('complexity').textContent='التعقيد: '+analysis.complexity;
@@ -538,11 +373,10 @@ function render(){
  $('login-prompt').hidden=!!session;
  $('pay-area').hidden=!session;
  const me=session?snap?.data.users[session.username]:null;
- const canAfford=!!session&&(session.role==='admin'||!!me&&me.balance+1e-9>=pricing.finalPrice);
- $('pay-message').textContent=session?.role==='admin'?'حساب ماما: ميزانية غير محدودة':canAfford?'سيُخصم من رصيد '+session.name+' ويُرسل لعزوز':'رصيدك غير كافٍ لإتمام هذا الطلب';
+ const canAfford=!!session&&(me?.username==='azooz'||(!!me&&me.balance+1e-9>=pricing.finalPrice));
+ $('pay-message').textContent=canAfford?'سيُخصم من رصيد '+session.name+' ويُرسل لعزوز':'رصيدك غير كافٍ لإتمام هذا الطلب';
  $('pay').disabled=stage==='paying'||!canAfford;
  $('pay').textContent=stage==='paying'?'إتمام الدفع… جاري المعالجة':'ادفع '+sar(pricing.finalPrice);
- renderAdminPanel();
  renderReceipt();
 }
 async function refresh(boot=false){
@@ -559,8 +393,14 @@ async function refresh(boot=false){
     if(resumed){session=resumed;}else{saveLocalSession(null);}
    }
   }
-  const selected=$('person').value;const people=[{id:'admin',name:'ماما'},...Object.values(snap.data.users).filter(u=>u.username!=='azooz').map(u=>({id:u.username,name:u.display_name}))];
-  $('person').replaceChildren(...people.map(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;return o;}));if(people.some(p=>p.id===selected))$('person').value=selected;render();
+  const selected=$('person').value;
+  const people=Object.values(snap.data.users)
+   .filter(u=>u.username!=='azooz')
+   .map(u=>({id:u.username,name:u.display_name}));
+  if(!people.length)people.push({id:'mama',name:'ماما'});
+  $('person').replaceChildren(...people.map(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;return o;}));
+  if(people.some(p=>p.id===selected))$('person').value=selected;
+  render();
  }catch{ $('connection').textContent='تعذر الاتصال';$('connection').classList.add('offline');$('login').disabled=true; }
 }
 $('idea').addEventListener('input',()=>{$('count').textContent=$('idea').value.length+' / 5000';if(stage!=='paying'){analysis=null;appliedCoupon=null;stage='idle';setTransferStatus('hidden','');render();}});
@@ -585,31 +425,6 @@ $('remove-coupon').addEventListener('click',()=>{
  appliedCoupon=null;
  $('coupon-input').value='';
  render();
-});
-$('coupon-form').addEventListener('submit',async event=>{
- event.preventDefault();
- if(session?.role!=='admin'||!api?.createCoupon||busyCoupon)return;
- busyCoupon=true;
- $('add-coupon').disabled=true;
- try{
-  const maxUsesRaw=$('coupon-max-uses').value.trim();
-  snap=await api.createCoupon(session,{
-   code:$('coupon-code').value,
-   type:$('coupon-type').value,
-   value:$('coupon-value').value,
-   maxUses:maxUsesRaw?Number(maxUsesRaw):null
-  });
-  $('coupon-code').value='';
-  $('coupon-value').value='';
-  $('coupon-max-uses').value='';
-  notify('تم حفظ كوبون الخصم');
-  render();
- }catch(e){
-  notify(e instanceof Error?e.message:'تعذر حفظ الكوبون',true);
- }finally{
-  busyCoupon=false;
-  $('add-coupon').disabled=false;
- }
 });
 $('login-form').addEventListener('submit',async event=>{
  event.preventDefault();
@@ -640,7 +455,7 @@ $('pay').addEventListener('click',async()=>{
  if(!api?.pay){setTransferStatus('err','فشل التحويل: خدمة الدفع غير مربوطة');notify('خدمة الدفع غير مربوطة.',true);return;}
  const pricing=getPricing();
  const me=snap?.data.users[session.username];
- if(session.role!=='admin'&&(!me||me.balance+1e-9<pricing.finalPrice)){setTransferStatus('err','فشل التحويل: الرصيد غير كافٍ');notify('رصيدك غير كافٍ لإتمام الطلب',true);return;}
+ if(me?.username!=='azooz'&&(!me||me.balance+1e-9<pricing.finalPrice)){setTransferStatus('err','فشل التحويل: الرصيد غير كافٍ');notify('رصيدك غير كافٍ لإتمام الطلب',true);return;}
  stage='paying';$('idea').disabled=true;$('analyze').disabled=true;$('logout').disabled=true;
  setTransferStatus('loading','جاري تنفيذ التحويل إلى حساب عزوز…');
  render();
