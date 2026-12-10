@@ -14,7 +14,7 @@
 <header><div class="header-inner"><div><h1>مسعّر الأفكار</h1><p class="subtitle">مربوط ببنك العائلة</p></div><span id="connection" class="badge offline" role="status">جاري الاتصال…</span></div></header>
 <main>
 <section>
-<div class="panel"><h2>وش الموقع اللي تبيه؟</h2><p class="muted">اكتب الفكرة بالتفصيل: النوع، الصفحات، الميزات، الألوان… كل ما زادت التفاصيل تغيّر السعر حسب طول النص (من 0.25 إلى 10 ر.س).</p><textarea id="idea" aria-label="فكرة الموقع" maxlength="5000" placeholder="مثال: لعبة ذاكرة للأطفال فيها 3 مستويات وصور حيوانات وعداد وقت ولوحة نتائج…"></textarea><div class="row actions"><span id="count" class="count">0 / 5000</span><button id="analyze" type="button">✦ حلّل وسعّر الفكرة</button></div></div>
+<div class="panel"><h2>وش الموقع اللي تبيه؟</h2><p class="muted">اكتب الفكرة بالتفصيل: النوع، الصفحات، الميزات، الألوان… يبدأ السعر من 0.10 ر.س وتزيد الزيادة بـ 10 هللات (0.10 ر.س) حسب طول النص حتى 10 ر.س.</p><textarea id="idea" aria-label="فكرة الموقع" maxlength="5000" placeholder="مثال: لعبة ذاكرة للأطفال فيها 3 مستويات وصور حيوانات وعداد وقت ولوحة نتائج…"></textarea><div class="row actions"><span id="count" class="count">0 / 5000</span><button id="analyze" type="button">✦ حلّل وسعّر الفكرة</button></div></div>
 <div id="result" class="panel result" hidden><div class="row"><div class="tags"><span id="category" class="badge"></span><span id="complexity" class="badge gold"></span></div><div class="price"><span class="muted">السعر</span><strong id="price"></strong></div></div><p id="summary"></p><ul id="features"></ul><div class="payment"><div id="transfer-status" class="transfer-status" role="status" hidden><span id="status-icon" class="status-icon" aria-hidden="true"></span><span id="status-text"></span></div><div id="done" class="success" hidden><strong>✓ تم التحويل بنجاح والمبلغ اندفع لعزوز</strong><p>شكرًا لك وجزاك الله خيرًا وبارك الله فيك وفي جهدك، وكتب الله لك الخير كله. الفريق بيتواصل معك قريب.</p></div><p id="login-prompt" class="muted">سجّل الدخول ببنك العائلة من الجانب لإتمام الدفع.</p><div id="pay-area" class="row" hidden><p id="pay-message" class="muted"></p><button id="pay" type="button"></button></div></div></div>
 <div id="home-orders-panel" class="panel">
 <div class="row"><h3>الطلبات المحفوظة (<span id="orders-home-count">—</span>)</h3><button id="lock-orders" class="secondary-btn" type="button" hidden>قفل العرض</button></div>
@@ -77,7 +77,7 @@ const snapshot=d=>({online:!!sb,data:{
  orders:Array.isArray(d.orders)?d.orders.map((o,idx)=>({id:String(o.id ?? ('idx_'+idx)),idea:o.idea,category:o.category,price:o.price,by:o.by,at:o.at})):[]
 }});
 
-/* ===== محرك التحليل والتسعير (حسب طول النص من 0.25 إلى 10 ريال) ===== */
+/* ===== محرك التحليل والتسعير (من 0.10 إلى 10 ريال بزيادة 10 هللات) ===== */
 const norm=s=>String(s||"").toLowerCase().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[ًٌٍَُِّْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 const CATS=[
  ["متجر إلكتروني",/متجر|محل|سله|منتجات|shop|store/],
@@ -109,13 +109,9 @@ const FEATS=[
  ["مشاركة وتواصل",/مشاركه|واتساب|تواصل|share/]
 ];
 function priceByLength(len){
- if(len<=100)return 0.25;
- if(len<=500)return 1;
- if(len<=1000)return 1.5;
- if(len<=2000)return 3;
- if(len<=3000)return 4;
- if(len<=4000)return 6;
- return 10;
+ if(len<10)return 0.1;
+ const steps=Math.floor((len-10)/10);
+ return Math.min(10,r3(0.1+steps*0.1));
 }
 function analyze(idea){
  const raw=String(idea||"").trim();
@@ -130,7 +126,7 @@ function analyze(idea){
  const complexity=len<=500?"بسيط":len<=2000?"متوسط":"معقد";
  const extra=feats.length-1;
  return{category:cat[0],complexity,price,features:feats,
-  summary:"مشروع من نوع «"+cat[0]+"» بطول "+len+" حرف "+(extra>0?"يشمل "+extra+" ميزة مكتشفة من وصفك.":"بدون ميزات إضافية محددة.")+" السعر محسوب حسب طول النص."};
+  summary:"مشروع من نوع «"+cat[0]+"» بطول "+len+" حرف "+(extra>0?"يشمل "+extra+" ميزة مكتشفة من وصفك.":"بدون ميزات إضافية محددة.")+" السعر يبدأ من 0.10 ر.س ويزيد بـ 10 هللات حسب الطول حتى 10 ر.س."};
 }
 
 /* ===== الواجهة التي تستخدمها الصفحة ===== */
