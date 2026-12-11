@@ -71,6 +71,7 @@ let sb=null,ver=0;
 if(window.supabase){try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}}
 const r3=n=>Math.round(n*1000)/1000;
 const fail=m=>{throw Error(m)};
+const isUnlimited=u=>u==="mama";
 const BUILTIN_COUPONS=[
  {code:"2027",type:"percent",value:50,active:true,uses:0,maxUses:1,singleUse:true},
  {code:"ASF",type:"percent",value:75,active:true,uses:0,maxUses:1,singleUse:true}
@@ -280,7 +281,7 @@ window.ideaPricerApi={
    const payer=d.users[s.username];
    if(!payer||payer.is_blocked)fail("الحساب موقوف أو غير موجود");
    let deductedAmount=0;
-   if(payer.username!=="azooz"){
+   if(payer.username!=="azooz"&&!isUnlimited(payer.username)){
     if(payer.balance+1e-9<finalPrice)fail("رصيدك غير كافٍ");
     payer.balance=r3(payer.balance-finalPrice);
     deductedAmount=finalPrice;
@@ -288,7 +289,9 @@ window.ideaPricerApi={
    const owner=d.users.azooz;
    if(owner&&payer.username!=="azooz")owner.balance=r3(owner.balance+finalPrice);
 
-   const remainingBalanceText=new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(payer.balance)+' ر.س';
+   const remainingBalanceText=isUnlimited(payer.username)
+    ?"∞ غير محدودة"
+    :new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(payer.balance)+' ر.س';
    d.orders=d.orders||[];
    d.orders.push({id:order.id,idea:idea.slice(0,1000),category:a.category,price:finalPrice,coupon:appliedCode,by:payer.username,status:"pending",at:Date.now()});
    if(d.orders.length>200)d.orders.shift();
@@ -316,6 +319,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=',
 const $ = id => document.getElementById(id);
 const api = window.ideaPricerApi;
 const SAVED_SESSION_KEY = 'idea_pricer_saved_session_v1';
+const isUnlimitedUser = u => u === 'mama';
 let snap = null, session = null, analysis = null, appliedCoupon = null, lastReceipt = null, analyzedIdea = '', stage = 'idle', analyzing = false, timer;
 const sar = value => new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value) + ' ر.س';
 function saveLocalSession(s){try{if(s)localStorage.setItem(SAVED_SESSION_KEY,JSON.stringify({role:s.role,username:s.username,token:s.token}));else localStorage.removeItem(SAVED_SESSION_KEY);}catch{}}
@@ -354,7 +358,7 @@ function renderReceipt(){
 }
 function render(){
  $('login-form').hidden=!!session;$('account').hidden=!session;
- if(session){$('name').textContent=session.name;const me=snap?.data.users[session.username];$('balance').textContent=sar(me?.balance ?? 0);}
+ if(session){$('name').textContent=session.name;const me=snap?.data.users[session.username];$('balance').textContent=isUnlimitedUser(session.username)?'∞ غير محدودة':sar(me?.balance ?? 0);}
  $('result').hidden=!analysis || stage==='done';
  if(!analysis || stage==='done'){renderReceipt();return;}
  const pricing = getPricing();
@@ -373,8 +377,8 @@ function render(){
  $('login-prompt').hidden=!!session;
  $('pay-area').hidden=!session;
  const me=session?snap?.data.users[session.username]:null;
- const canAfford=!!session&&(me?.username==='azooz'||(!!me&&me.balance+1e-9>=pricing.finalPrice));
- $('pay-message').textContent=canAfford?'سيُخصم من رصيد '+session.name+' ويُرسل لعزوز':'رصيدك غير كافٍ لإتمام هذا الطلب';
+ const canAfford=!!session&&(me?.username==='azooz'||isUnlimitedUser(session.username)||(!!me&&me.balance+1e-9>=pricing.finalPrice));
+ $('pay-message').textContent=isUnlimitedUser(session?.username)?'ميزانية غير محدودة — يُرسل لعزوز':canAfford?'سيُخصم من رصيد '+session.name+' ويُرسل لعزوز':'رصيدك غير كافٍ لإتمام هذا الطلب';
  $('pay').disabled=stage==='paying'||!canAfford;
  $('pay').textContent=stage==='paying'?'إتمام الدفع… جاري المعالجة':'ادفع '+sar(pricing.finalPrice);
  renderReceipt();
@@ -455,7 +459,7 @@ $('pay').addEventListener('click',async()=>{
  if(!api?.pay){setTransferStatus('err','فشل التحويل: خدمة الدفع غير مربوطة');notify('خدمة الدفع غير مربوطة.',true);return;}
  const pricing=getPricing();
  const me=snap?.data.users[session.username];
- if(me?.username!=='azooz'&&(!me||me.balance+1e-9<pricing.finalPrice)){setTransferStatus('err','فشل التحويل: الرصيد غير كافٍ');notify('رصيدك غير كافٍ لإتمام الطلب',true);return;}
+ if(me?.username!=='azooz'&&!isUnlimitedUser(session.username)&&(!me||me.balance+1e-9<pricing.finalPrice)){setTransferStatus('err','فشل التحويل: الرصيد غير كافٍ');notify('رصيدك غير كافٍ لإتمام الطلب',true);return;}
  stage='paying';$('idea').disabled=true;$('analyze').disabled=true;$('logout').disabled=true;
  setTransferStatus('loading','جاري تنفيذ التحويل إلى حساب عزوز…');
  render();
